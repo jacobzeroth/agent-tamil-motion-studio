@@ -42,6 +42,7 @@ import { usePolling } from "../lib/hooks";
 import { aspectLabel, formatBytes, formatDuration, formatTimecode, relativeTime } from "../lib/format";
 import { useToast } from "../components/Toast";
 import { WaveformStrip } from "../components/WaveformStrip";
+import { ErrorBoundary } from "../components/ErrorBoundary";
 import { SceneInspector } from "../components/SceneInspector";
 import {
   Button,
@@ -1235,11 +1236,13 @@ export function WorkspacePage() {
                 </div>
               </div>
               <div className="studio-checker bg-[#0b0f0d] px-3 py-3">
-                <PlayerStage
-                  timeline={timeline}
-                  subtitles={subtitles}
-                  playerRef={playerRef}
-                />
+                <ErrorBoundary label="Preview player failed to start">
+                  <PlayerStage
+                    timeline={timeline}
+                    subtitles={subtitles}
+                    playerRef={playerRef}
+                  />
+                </ErrorBoundary>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/60 px-3.5 py-2">
                 <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.1em] text-faint">

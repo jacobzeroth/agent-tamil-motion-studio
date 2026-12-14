@@ -13,6 +13,7 @@ import {
 import { api } from "./lib/api";
 import { usePolling } from "./lib/hooks";
 import { ToastProvider } from "./components/Toast";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { SectionLabel, cx } from "./components/ui";
 import { DashboardPage } from "./pages/Dashboard";
 import { ProjectsPage } from "./pages/Projects";
@@ -258,6 +259,7 @@ export function StudioApp() {
           <MobileHeader />
           <main className="min-h-[calc(100vh-1px)] pb-10">
             <ScrollToTop />
+            <ErrorBoundary label="This page failed to load">
             <Routes>
               <Route path="/" element={<DashboardPage />} />
               <Route path="/projects" element={<ProjectsPage />} />
@@ -268,6 +270,7 @@ export function StudioApp() {
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
+            </ErrorBoundary>
           </main>
         </div>
       </div>

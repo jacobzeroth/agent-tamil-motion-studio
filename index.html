@@ -9,7 +9,17 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101413'/%3E%3Cpath d='M18 44 32 18l14 26' stroke='%2310B981' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 36h18' stroke='%23F5F5F5' stroke-width='4'/%3E%3C/svg%3E" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#101413;color:#A1A1AA;font-family:system-ui,sans-serif;text-align:center;padding:24px">
+        <div style="font-size:15px;font-weight:600;color:#F5F5F5;letter-spacing:.08em">AGENT TAMIL — MOTION STUDIO</div>
+        <div style="font-size:13px">Loading studio… if this stays, press Ctrl+R. The local API (npm run dev) must be running for data.</div>
+      </div>
+    </div>
+    <noscript>
+      <div style="padding:24px;font-family:system-ui,sans-serif;color:#F5F5F5;background:#101413;min-height:100vh">
+        JavaScript is required to run the studio. Enable JavaScript in your browser settings.
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
