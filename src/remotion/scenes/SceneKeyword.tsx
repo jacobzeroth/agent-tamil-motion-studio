@@ -42,9 +42,30 @@ export function SceneKeyword({ scene }: { scene: TimelineScene }) {
     <SceneCanvas scene={scene}>
       <SceneBackdrop variant="spotlight" />
 
+      {/* Ghost term backdrop — the word floods the frame behind the type. */}
+      <div
+        aria-hidden
+        style={{
+          position: "absolute",
+          right: portrait ? -30 : -10,
+          top: portrait ? 120 : 60,
+          fontFamily: FONT.sans,
+          fontWeight: 700,
+          fontSize: portrait ? 220 : 330,
+          lineHeight: 1,
+          letterSpacing: "-0.05em",
+          color: COLORS.accent,
+          opacity: 0.055,
+          pointerEvents: "none",
+          userSelect: "none",
+        }}
+      >
+        {termWords[0] ?? term}
+      </div>
+
       <Eyebrow delay={0.1}>{content.eyebrow ?? scene.section}</Eyebrow>
 
-      <div style={{ marginTop: portrait ? 26 : 34 }}>
+      <div style={{ marginTop: portrait ? 26 : 34, textAlign: "center" }}>
         {fitted.lines.map((line, lineIndex) => (
           <div
             key={lineIndex}
@@ -57,6 +78,7 @@ export function SceneKeyword({ scene }: { scene: TimelineScene }) {
               color: COLORS.ink,
               display: "flex",
               flexWrap: "wrap",
+              justifyContent: "center",
               gap: "0.24em",
             }}
           >
@@ -83,14 +105,14 @@ export function SceneKeyword({ scene }: { scene: TimelineScene }) {
         ))}
         <div
           style={{
-            marginTop: 22,
+            margin: "22px auto 0",
             height: 6,
             width: 340,
             maxWidth: "60%",
             borderRadius: 99,
             background: `linear-gradient(90deg, ${COLORS.accent}, ${COLORS.accent2})`,
             transform: `scaleX(${riseIn(frame, fps, 0.45, 0.8)})`,
-            transformOrigin: "left",
+            transformOrigin: "center",
             boxShadow: `0 0 22px ${withAlpha(COLORS.accent, 0.45)}`,
           }}
         />
@@ -101,7 +123,7 @@ export function SceneKeyword({ scene }: { scene: TimelineScene }) {
           delay={0.55}
           size={portrait ? 24 : 28}
           maxWidth={portrait ? 900 : 1180}
-          style={{ marginTop: 24 }}
+          style={{ marginTop: 24, marginLeft: "auto", marginRight: "auto", textAlign: "center" }}
         >
           {gloss}
         </TamilLine>
@@ -116,7 +138,14 @@ export function SceneKeyword({ scene }: { scene: TimelineScene }) {
         }}
       >
         {points.slice(0, 3).map((point, i) => {
-          const start = cueStarts[i] ?? 0.7 + i * 1.1;
+          const fallbackStart =
+            points.length > 1
+              ? 0.35 + (i / points.length) * Math.max(0.3, scene.durationSec * 0.55)
+              : 0.35;
+          const start = Math.min(
+            cueStarts[i] ?? fallbackStart,
+            Math.max(0.15, scene.durationSec - 0.5),
+          );
           const active = seconds >= start - 0.05;
           const p = riseIn(frame, fps, start, 0.5);
           const pop = springIn(frame, fps, start, { damping: 20, stiffness: 130 });

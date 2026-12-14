@@ -96,7 +96,10 @@ export function SceneStat({ scene }: { scene: TimelineScene }) {
   const barsBlock = bars.length ? (
     <div style={{ display: "flex", flexDirection: "column", gap: portrait ? 20 : 26 }}>
       {bars.map((bar, i) => {
-        const start = cueStarts[i] ?? 0.5 + i * 0.9;
+        const start = Math.min(
+          cueStarts[i] ?? 0.4 + i * 0.7,
+          Math.max(0.15, scene.durationSec - 0.7),
+        );
         const p = riseIn(frame, fps, start, 0.9);
         const active = seconds >= start - 0.05;
         return (
@@ -152,18 +155,11 @@ export function SceneStat({ scene }: { scene: TimelineScene }) {
           {barsBlock}
         </div>
       ) : (
-        <div
-          style={{
-            marginTop: 36,
-            display: "grid",
-            gridTemplateColumns: bars.length ? "1.05fr 0.95fr" : "1fr",
-            gap: 64,
-            alignItems: "center",
-            flex: 1,
-          }}
-        >
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", marginTop: 36 }}>
           {numberBlock}
-          {barsBlock}
+          {barsBlock ? (
+            <div style={{ marginTop: "auto", paddingTop: 36, maxWidth: 1320 }}>{barsBlock}</div>
+          ) : null}
         </div>
       )}
 

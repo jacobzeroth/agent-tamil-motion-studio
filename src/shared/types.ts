@@ -181,6 +181,8 @@ export interface SceneContent {
   nodes?: { label: string; tamil?: string; detail?: string }[];
   screen?: string[];
   points?: { label: string; tamil?: string; detail?: string }[];
+  /** Concept layout variant chosen from the narration's meaning. */
+  variant?: "cards" | "split" | "flow" | "quote" | "define";
   /** Keyword scene: the term being explained. */
   term?: string;
   /** Keyword scene: one-line meaning of the term. */

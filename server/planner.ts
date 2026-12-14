@@ -179,14 +179,14 @@ interface Chunk {
 }
 
 function splitLongSegment(segment: TranscriptSegment): TranscriptSegment[] {
-  if (segment.end - segment.start <= 6.0) return [segment];
+  if (segment.end - segment.start <= 3.2) return [segment];
   const words = segment.words.filter((word) => word.text.trim().length > 0);
   if (words.length >= 4) {
     const parts: TranscriptSegment[] = [];
     let current: TranscriptWord[] = [];
     let chunkStart = words[0].start;
     for (const word of words) {
-      if (current.length && word.end - chunkStart > 5.0) {
+      if (current.length && word.end - chunkStart > 2.6) {
         const text = current.map((item) => item.text).join(" ");
         parts.push({
           text,
@@ -264,11 +264,11 @@ function chunkSegments(input: TranscriptSegment[]): Chunk[] {
     .flatMap(splitLongSegment);
   if (!segments.length) return [];
 
-  // Dense storyboard: one idea per shot (~3–5s), never a long wall of text.
-  const MAX = 5.2;
-  const FIRST_MAX = 4.6;
-  const MIN = 2.2;
-  const PAUSE = 0.6;
+  // Dense storyboard: roughly one shot every ~2 seconds, one idea per shot.
+  const MAX = 2.8;
+  const FIRST_MAX = 2.4;
+  const MIN = 1.3;
+  const PAUSE = 0.45;
 
   const groups: TranscriptSegment[][] = [];
   let current: TranscriptSegment[] = [];
@@ -282,9 +282,9 @@ function chunkSegments(input: TranscriptSegment[]): Chunk[] {
       const gap = segment.start - currentEnd;
       const first = groups.length === 0;
       const limit = first ? FIRST_MAX : MAX;
-      const pauseBreak = gap >= PAUSE && candidateDuration >= 2.4;
-      const sentenceBreak = current.length >= 1 && candidateDuration >= 3.2;
-      const hardBreak = current.length >= 2 && candidateDuration >= 4.8;
+      const pauseBreak = gap >= PAUSE && candidateDuration >= 1.6;
+      const sentenceBreak = current.length >= 1 && candidateDuration >= 2.0;
+      const hardBreak = current.length >= 2 && candidateDuration >= 2.6;
       const shouldBreak =
         candidateDuration > limit || pauseBreak || sentenceBreak || hardBreak;
       if (shouldBreak) {
@@ -298,17 +298,17 @@ function chunkSegments(input: TranscriptSegment[]): Chunk[] {
 
   // Keep the opener tight: carve excess segments into a following concept.
   if (groups.length && groupDuration(groups[0]) > FIRST_MAX + 1.2) {
-    const split = splitGroupAt(groups[0], Math.min(3.8, groupDuration(groups[0]) - 2));
-    if (split && groupDuration(split[0]) >= 2 && groupDuration(split[1]) >= 2) {
+    const split = splitGroupAt(groups[0], Math.min(2.0, groupDuration(groups[0]) - 1.2));
+    if (split && groupDuration(split[0]) >= 1.2 && groupDuration(split[1]) >= 1.2) {
       groups.splice(0, 1, split[0], split[1]);
     }
   }
 
   // Keep the outro tight too, promoting the earlier part to a concept scene.
   const lastIndex = groups.length - 1;
-  if (lastIndex > 0 && groupDuration(groups[lastIndex]) > 6.0) {
-    const split = splitGroupAt(groups[lastIndex], Math.max(2.2, groupDuration(groups[lastIndex]) - 4.2));
-    if (split && groupDuration(split[0]) >= 2 && groupDuration(split[1]) >= 1.4) {
+  if (lastIndex > 0 && groupDuration(groups[lastIndex]) > 3.4) {
+    const split = splitGroupAt(groups[lastIndex], Math.max(1.2, groupDuration(groups[lastIndex]) - 2.2));
+    if (split && groupDuration(split[0]) >= 1.2 && groupDuration(split[1]) >= 1.0) {
       groups.splice(lastIndex, 1, split[0], split[1]);
     }
   }
@@ -319,7 +319,7 @@ function chunkSegments(input: TranscriptSegment[]): Chunk[] {
     const group = groups[i];
     const duration = groupDuration(group);
     const combined = group[group.length - 1].end - previous[0].start;
-    if (duration < MIN && combined <= 7.6) {
+    if (duration < MIN && combined <= 3.4) {
       previous.push(...group);
       groups.splice(i, 1);
     }
@@ -536,6 +536,39 @@ function titleContent(project: ProjectRecord, chunk: Chunk): SceneContent {
   };
 }
 
+type ConceptVariant = NonNullable<SceneContent["variant"]>;
+
+// No /g flag: these are used with .test() (stateful lastIndex) and .split().
+const CONTRAST_RE = /ஆனால்|ஆனா|however|whereas|instead|versus|\bvs\.?\b/i;
+const CAUSE_RE = /ஏனென்றால்|ஏனெனில்|அதனால்|அதனால்தான்|அதனாலே|because|therefore|so that|leads to|resulting in/i;
+const DEFINE_RE = /என்பது|என்றால்|அழைக்கப்பட|means|is called|defined as|definition/i;
+
+function conceptVariant(text: string): ConceptVariant {
+  if (CONTRAST_RE.test(text)) return "split";
+  if (DEFINE_RE.test(text)) return "define";
+  if (CAUSE_RE.test(text)) return "flow";
+  const words = cleanText(text).split(/\s+/).filter(Boolean);
+  // Poster quote only for complete short statements — mid-sentence fragments
+  // (common at 2s chunking) must stay cards, or every shot looks identical.
+  if (words.length <= 4 && !pickTerm(text) && /[.!?।]$/.test(cleanText(text))) return "quote";
+  if (/[!?]$/.test(cleanText(text)) && words.length <= 7) return "quote";
+  return "cards";
+}
+
+function splitPoints(text: string): { label: string; tamil: string; detail: string }[] {
+  const parts = cleanText(text)
+    .split(CONTRAST_RE)
+    .map((part) => stripTrailingPunctuation(part.trim()))
+    .filter(Boolean);
+  if (parts.length >= 2) {
+    return [
+      { label: "ONE SIDE", tamil: shorten(parts[0], 44), detail: "" },
+      { label: "OTHER SIDE", tamil: shorten(parts.slice(1).join(" "), 44), detail: "" },
+    ];
+  }
+  return pointsFromText(text).slice(0, 2);
+}
+
 function conceptContent(
   project: ProjectRecord,
   chunk: Chunk,
@@ -543,19 +576,34 @@ function conceptContent(
   total: number,
 ): SceneContent {
   const clauses = clausesOf(chunk.text);
+  const variant = conceptVariant(chunk.text);
   const sectionIndex = Math.max(0, index - 1) % 5;
   const sections = ["THE IDEA", "HOW IT WORKS", "WHY IT MATTERS", "EXAMPLE", "DETAILS"];
-  const section = sections[sectionIndex];
+  const variantSection: Record<Exclude<ConceptVariant, "cards">, string> = {
+    split: "THE DIFFERENCE",
+    flow: "CAUSE AND EFFECT",
+    quote: "REMEMBER THIS",
+    define: "DEFINITION",
+  };
+  const section = variant === "cards" ? sections[sectionIndex] : variantSection[variant];
   const first = stripTrailingPunctuation(clauses[0] ?? "");
   const title =
-    first.length > 0 && first.length <= 34
-      ? first
-      : CONCEPT_TITLES[sectionIndex];
+    first.length > 0 ? shorten(first, 34) : CONCEPT_TITLES[sectionIndex];
   return {
     eyebrow: `${String(index + 1).padStart(2, "0")} — ${section}`,
     title,
-    points: pointsFromText(chunk.text, title),
-    kicker: "CONCEPT BREAKDOWN",
+    variant,
+    points: variant === "split" ? splitPoints(chunk.text) : pointsFromText(chunk.text, title),
+    kicker:
+      variant === "split"
+        ? "SIDE BY SIDE"
+        : variant === "flow"
+          ? "CHAIN REACTION"
+          : variant === "quote"
+            ? "BIG STATEMENT"
+            : variant === "define"
+              ? "WHAT IT MEANS"
+              : "CONCEPT BREAKDOWN",
     stamp: total > 3 ? `PART ${index + 1} OF ${total - 1}` : "ONE IDEA AT A TIME",
   };
 }
@@ -629,8 +677,14 @@ function classifyChunk(chunk: Chunk): MiddleSceneType {
     return "steps";
   }
 
+  // Meaning-driven layouts outrank keyword spotlight: a contrast or cause
+  // sentence should render as split/flow even if it contains a strong term.
+  if (CONTRAST_RE.test(text) || DEFINE_RE.test(text) || CAUSE_RE.test(text)) {
+    return "concept";
+  }
+
   const term = pickTerm(text);
-  if (term && words.length <= 9) return "keyword";
+  if (term && words.length <= 12) return "keyword";
   if (term && duration <= 3.4 && words.length <= 14) return "keyword";
 
   return "concept";
