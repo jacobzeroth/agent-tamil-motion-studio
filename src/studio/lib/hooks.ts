@@ -30,7 +30,14 @@ export function usePolling<T>(
     if (!enabled) return;
     try {
       const next = await loadRef.current();
-      setData(next);
+      // Skip no-op updates: polling identical payloads every few seconds
+      // re-renders the whole tree for nothing (and widens the window for
+      // DOM-mutating browser extensions to break React commits).
+      setData((previous) =>
+        previous !== null && JSON.stringify(previous) === JSON.stringify(next)
+          ? previous
+          : next,
+      );
       setError(null);
     } catch (cause) {
       setError(cause instanceof Error ? cause : new Error(String(cause)));
@@ -52,7 +59,11 @@ export function usePolling<T>(
       try {
         const next = await loadRef.current();
         if (!cancelled) {
-          setData(next);
+          setData((previous) =>
+            previous !== null && JSON.stringify(previous) === JSON.stringify(next)
+              ? previous
+              : next,
+          );
           setError(null);
           setLoading(false);
         }

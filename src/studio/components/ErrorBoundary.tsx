@@ -7,6 +7,7 @@ interface Props {
 
 interface State {
   error: Error | null;
+  componentStack: string;
 }
 
 /**
@@ -15,14 +16,15 @@ interface State {
  * a blank page.
  */
 export class ErrorBoundary extends React.Component<Props, State> {
-  state: State = { error: null };
+  state: State = { error: null, componentStack: "" };
 
   static getDerivedStateFromError(error: Error): State {
-    return { error };
+    return { error, componentStack: "" };
   }
 
   componentDidCatch(error: Error, info: React.ErrorInfo): void {
     console.error(`[ErrorBoundary] ${this.props.label ?? "UI"} crashed:`, error, info.componentStack);
+    this.setState({ componentStack: info.componentStack ?? "" });
   }
 
   render(): React.ReactNode {
@@ -36,8 +38,10 @@ export class ErrorBoundary extends React.Component<Props, State> {
           This part of the studio failed to start. Your project data is safe on disk — reloading
           usually fixes transient preview/GPU issues.
         </p>
-        <pre className="mt-3 max-h-28 max-w-full overflow-auto whitespace-pre-wrap break-words rounded-lg border border-line bg-[#111614] px-3 py-2 text-left font-mono text-[10px] leading-relaxed text-danger">
+        <pre className="mt-3 max-h-40 max-w-full overflow-auto whitespace-pre-wrap break-words rounded-lg border border-line bg-[#111614] px-3 py-2 text-left font-mono text-[10px] leading-relaxed text-danger">
           {this.state.error.message}
+          {this.state.error.stack ? `\n\n${this.state.error.stack}` : ""}
+          {this.state.componentStack ? `\n\nComponent stack:${this.state.componentStack}` : ""}
         </pre>
         <button
           type="button"
