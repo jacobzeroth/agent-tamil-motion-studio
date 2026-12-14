@@ -1,0 +1,1039 @@
+{
+  "voice": "ta-IN-ValluvarNeural",
+  "lead": 0.85,
+  "sceneGap": 0.52,
+  "cueGap": 0.14,
+  "tail": 1.6,
+  "duration": 61.3625,
+  "audio": "projects/demo/audio/voiceover.wav",
+  "scenes": [
+    {
+      "slug": "hook",
+      "start": 0.0,
+      "end": 6.8269,
+      "duration": 6.8269,
+      "voStart": 0.85,
+      "voOffset": 0.85,
+      "audioDuration": 5.7169,
+      "cues": [
+        {
+          "text": "நீங்க AI-ஐ நிறைய பயன்படுத்தியிருப்பீங்க.",
+          "start": 0.85,
+          "end": 3.4206,
+          "lines": [
+            "நீங்க AI-ஐ நிறைய பயன்படுத்தியிருப்பீங்க."
+          ],
+          "words": [
+            {
+              "text": "நீங்க",
+              "start": 0.85,
+              "end": 1.4727
+            },
+            {
+              "text": "AI-ஐ",
+              "start": 1.4927,
+              "end": 2.1153
+            },
+            {
+              "text": "நிறைய",
+              "start": 2.1353,
+              "end": 2.758
+            },
+            {
+              "text": "பயன்படுத்தியிருப்பீங்க",
+              "start": 2.778,
+              "end": 3.4006
+            }
+          ]
+        },
+        {
+          "text": "ஆனா ஒரு AI Agent-ஐ பயன்படுத்தியிருக்கீங்களா?",
+          "start": 3.5606,
+          "end": 6.5669,
+          "lines": [
+            "ஆனா ஒரு AI Agent-ஐ",
+            "பயன்படுத்தியிருக்கீங்களா?"
+          ],
+          "words": [
+            {
+              "text": "ஆனா",
+              "start": 3.5606,
+              "end": 4.1419
+            },
+            {
+              "text": "ஒரு",
+              "start": 4.1619,
+              "end": 4.7431
+            },
+            {
+              "text": "AI",
+              "start": 4.7631,
+              "end": 5.3444
+            },
+            {
+              "text": "Agent-ஐ",
+              "start": 5.3644,
+              "end": 5.9457
+            },
+            {
+              "text": "பயன்படுத்தியிருக்கீங்களா",
+              "start": 5.9657,
+              "end": 6.5469
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "definition",
+      "start": 6.8269,
+      "end": 13.8145,
+      "duration": 6.9876,
+      "voStart": 7.0869,
+      "voOffset": 0.26,
+      "audioDuration": 6.4676,
+      "cues": [
+        {
+          "text": "ஒரு AI Agent-னா சும்மா ஒரு chat window இல்ல.",
+          "start": 0.26,
+          "end": 3.4711,
+          "lines": [
+            "ஒரு AI Agent-னா சும்மா",
+            "ஒரு chat window இல்ல."
+          ],
+          "words": [
+            {
+              "text": "ஒரு",
+              "start": 0.26,
+              "end": 0.6414
+            },
+            {
+              "text": "AI",
+              "start": 0.6614,
+              "end": 1.0428
+            },
+            {
+              "text": "Agent-னா",
+              "start": 1.0628,
+              "end": 1.4442
+            },
+            {
+              "text": "சும்மா",
+              "start": 1.4642,
+              "end": 1.8456
+            },
+            {
+              "text": "ஒரு",
+              "start": 1.8656,
+              "end": 2.2469
+            },
+            {
+              "text": "chat",
+              "start": 2.2669,
+              "end": 2.6483
+            },
+            {
+              "text": "window",
+              "start": 2.6683,
+              "end": 3.0497
+            },
+            {
+              "text": "இல்ல",
+              "start": 3.0697,
+              "end": 3.4511
+            }
+          ]
+        },
+        {
+          "text": "அது ஒரு model...",
+          "start": 3.6111,
+          "end": 4.6489,
+          "lines": [
+            "அது ஒரு model..."
+          ],
+          "words": [
+            {
+              "text": "அது",
+              "start": 3.6111,
+              "end": 3.937
+            },
+            {
+              "text": "ஒரு",
+              "start": 3.957,
+              "end": 4.283
+            },
+            {
+              "text": "model",
+              "start": 4.303,
+              "end": 4.6289
+            }
+          ]
+        },
+        {
+          "text": "கூட tools...",
+          "start": 4.7889,
+          "end": 5.6418,
+          "lines": [
+            "கூட tools..."
+          ],
+          "words": [
+            {
+              "text": "கூட",
+              "start": 4.7889,
+              "end": 5.1954
+            },
+            {
+              "text": "tools",
+              "start": 5.2154,
+              "end": 5.6218
+            }
+          ]
+        },
+        {
+          "text": "கூட ஒரு loop.",
+          "start": 5.7818,
+          "end": 6.7276,
+          "lines": [
+            "கூட ஒரு loop."
+          ],
+          "words": [
+            {
+              "text": "கூட",
+              "start": 5.7818,
+              "end": 6.0771
+            },
+            {
+              "text": "ஒரு",
+              "start": 6.0971,
+              "end": 6.3923
+            },
+            {
+              "text": "loop",
+              "start": 6.4123,
+              "end": 6.7076
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "loop",
+      "start": 13.8145,
+      "end": 19.7263,
+      "duration": 5.9118,
+      "voStart": 14.0745,
+      "voOffset": 0.26,
+      "audioDuration": 5.3918,
+      "cues": [
+        {
+          "text": "அது screen-ஐ observe பண்ணும்.",
+          "start": 0.26,
+          "end": 1.8652,
+          "lines": [
+            "அது screen-ஐ observe பண்ணும்."
+          ],
+          "words": [
+            {
+              "text": "அது",
+              "start": 0.26,
+              "end": 0.6413
+            },
+            {
+              "text": "screen-ஐ",
+              "start": 0.6613,
+              "end": 1.0426
+            },
+            {
+              "text": "observe",
+              "start": 1.0626,
+              "end": 1.4439
+            },
+            {
+              "text": "பண்ணும்",
+              "start": 1.4639,
+              "end": 1.8452
+            }
+          ]
+        },
+        {
+          "text": "think பண்ணும்.",
+          "start": 2.0052,
+          "end": 2.8324,
+          "lines": [
+            "think பண்ணும்."
+          ],
+          "words": [
+            {
+              "text": "think",
+              "start": 2.0052,
+              "end": 2.3988
+            },
+            {
+              "text": "பண்ணும்",
+              "start": 2.4188,
+              "end": 2.8124
+            }
+          ]
+        },
+        {
+          "text": "act பண்ணும்.",
+          "start": 2.9724,
+          "end": 3.8219,
+          "lines": [
+            "act பண்ணும்."
+          ],
+          "words": [
+            {
+              "text": "act",
+              "start": 2.9724,
+              "end": 3.3771
+            },
+            {
+              "text": "பண்ணும்",
+              "start": 3.3971,
+              "end": 3.8019
+            }
+          ]
+        },
+        {
+          "text": "மறுபடியும் repeat பண்ணும்.",
+          "start": 3.9619,
+          "end": 5.6518,
+          "lines": [
+            "மறுபடியும் repeat பண்ணும்."
+          ],
+          "words": [
+            {
+              "text": "மறுபடியும்",
+              "start": 3.9619,
+              "end": 4.5052
+            },
+            {
+              "text": "repeat",
+              "start": 4.5252,
+              "end": 5.0685
+            },
+            {
+              "text": "பண்ணும்",
+              "start": 5.0885,
+              "end": 5.6318
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "compare",
+      "start": 19.7263,
+      "end": 24.7477,
+      "duration": 5.0214,
+      "voStart": 19.9862,
+      "voOffset": 0.26,
+      "audioDuration": 4.5014,
+      "cues": [
+        {
+          "text": "Chatbot உங்களுக்கு answer சொல்லும்.",
+          "start": 0.26,
+          "end": 2.459,
+          "lines": [
+            "Chatbot உங்களுக்கு answer சொல்லும்."
+          ],
+          "words": [
+            {
+              "text": "Chatbot",
+              "start": 0.26,
+              "end": 0.7897
+            },
+            {
+              "text": "உங்களுக்கு",
+              "start": 0.8097,
+              "end": 1.3395
+            },
+            {
+              "text": "answer",
+              "start": 1.3595,
+              "end": 1.8892
+            },
+            {
+              "text": "சொல்லும்",
+              "start": 1.9092,
+              "end": 2.439
+            }
+          ]
+        },
+        {
+          "text": "Agent உங்களுக்காக வேலை செய்யும்.",
+          "start": 2.599,
+          "end": 4.7614,
+          "lines": [
+            "Agent உங்களுக்காக வேலை செய்யும்."
+          ],
+          "words": [
+            {
+              "text": "Agent",
+              "start": 2.599,
+              "end": 3.1196
+            },
+            {
+              "text": "உங்களுக்காக",
+              "start": 3.1396,
+              "end": 3.6602
+            },
+            {
+              "text": "வேலை",
+              "start": 3.6802,
+              "end": 4.2008
+            },
+            {
+              "text": "செய்யும்",
+              "start": 4.2208,
+              "end": 4.7414
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "workflow",
+      "start": 24.7477,
+      "end": 31.5679,
+      "duration": 6.8202,
+      "voStart": 25.0077,
+      "voOffset": 0.26,
+      "audioDuration": 6.3002,
+      "cues": [
+        {
+          "text": "நீங்க ஒரு goal கொடுத்தா,",
+          "start": 0.26,
+          "end": 1.864,
+          "lines": [
+            "நீங்க ஒரு goal கொடுத்தா,"
+          ],
+          "words": [
+            {
+              "text": "நீங்க",
+              "start": 0.26,
+              "end": 0.641
+            },
+            {
+              "text": "ஒரு",
+              "start": 0.661,
+              "end": 1.042
+            },
+            {
+              "text": "goal",
+              "start": 1.062,
+              "end": 1.443
+            },
+            {
+              "text": "கொடுத்தா",
+              "start": 1.463,
+              "end": 1.844
+            }
+          ]
+        },
+        {
+          "text": "அது plan போட்டு,",
+          "start": 2.004,
+          "end": 3.235,
+          "lines": [
+            "அது plan போட்டு,"
+          ],
+          "words": [
+            {
+              "text": "அது",
+              "start": 2.004,
+              "end": 2.3943
+            },
+            {
+              "text": "plan",
+              "start": 2.4143,
+              "end": 2.8047
+            },
+            {
+              "text": "போட்டு",
+              "start": 2.8247,
+              "end": 3.215
+            }
+          ]
+        },
+        {
+          "text": "browser-ஐ திறந்து,",
+          "start": 3.375,
+          "end": 4.2325,
+          "lines": [
+            "browser-ஐ திறந்து,"
+          ],
+          "words": [
+            {
+              "text": "browser-ஐ",
+              "start": 3.375,
+              "end": 3.7838
+            },
+            {
+              "text": "திறந்து",
+              "start": 3.8038,
+              "end": 4.2125
+            }
+          ]
+        },
+        {
+          "text": "search பண்ணி,",
+          "start": 4.3725,
+          "end": 5.3591,
+          "lines": [
+            "search பண்ணி,"
+          ],
+          "words": [
+            {
+              "text": "search",
+              "start": 4.3725,
+              "end": 4.8458
+            },
+            {
+              "text": "பண்ணி",
+              "start": 4.8658,
+              "end": 5.3391
+            }
+          ]
+        },
+        {
+          "text": "compare பண்ணும்.",
+          "start": 5.4991,
+          "end": 6.5602,
+          "lines": [
+            "compare பண்ணும்."
+          ],
+          "words": [
+            {
+              "text": "compare",
+              "start": 5.4991,
+              "end": 6.0096
+            },
+            {
+              "text": "பண்ணும்",
+              "start": 6.0296,
+              "end": 6.5402
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "practice",
+      "start": 31.5679,
+      "end": 40.5097,
+      "duration": 8.9418,
+      "voStart": 31.8279,
+      "voOffset": 0.26,
+      "audioDuration": 8.4218,
+      "cues": [
+        {
+          "text": "உதாரணமா, cheapest flight book பண்ண சொன்னா...",
+          "start": 0.26,
+          "end": 3.3007,
+          "lines": [
+            "உதாரணமா, cheapest flight",
+            "book பண்ண சொன்னா..."
+          ],
+          "words": [
+            {
+              "text": "உதாரணமா",
+              "start": 0.26,
+              "end": 0.7468
+            },
+            {
+              "text": "cheapest",
+              "start": 0.7668,
+              "end": 1.2536
+            },
+            {
+              "text": "flight",
+              "start": 1.2736,
+              "end": 1.7604
+            },
+            {
+              "text": "book",
+              "start": 1.7804,
+              "end": 2.2672
+            },
+            {
+              "text": "பண்ண",
+              "start": 2.2872,
+              "end": 2.7739
+            },
+            {
+              "text": "சொன்னா",
+              "start": 2.7939,
+              "end": 3.2807
+            }
+          ]
+        },
+        {
+          "text": "அது flights பார்த்து,",
+          "start": 3.4407,
+          "end": 4.6805,
+          "lines": [
+            "அது flights பார்த்து,"
+          ],
+          "words": [
+            {
+              "text": "அது",
+              "start": 3.4407,
+              "end": 3.834
+            },
+            {
+              "text": "flights",
+              "start": 3.854,
+              "end": 4.2473
+            },
+            {
+              "text": "பார்த்து",
+              "start": 4.2673,
+              "end": 4.6605
+            }
+          ]
+        },
+        {
+          "text": "price compare பண்ணி,",
+          "start": 4.8205,
+          "end": 6.2381,
+          "lines": [
+            "price compare பண்ணி,"
+          ],
+          "words": [
+            {
+              "text": "price",
+              "start": 4.8205,
+              "end": 5.2731
+            },
+            {
+              "text": "compare",
+              "start": 5.2931,
+              "end": 5.7456
+            },
+            {
+              "text": "பண்ணி",
+              "start": 5.7656,
+              "end": 6.2181
+            }
+          ]
+        },
+        {
+          "text": "உங்க approval கேட்டு,",
+          "start": 6.3781,
+          "end": 7.6859,
+          "lines": [
+            "உங்க approval கேட்டு,"
+          ],
+          "words": [
+            {
+              "text": "உங்க",
+              "start": 6.3781,
+              "end": 6.794
+            },
+            {
+              "text": "approval",
+              "start": 6.814,
+              "end": 7.23
+            },
+            {
+              "text": "கேட்டு",
+              "start": 7.25,
+              "end": 7.6659
+            }
+          ]
+        },
+        {
+          "text": "book பண்ணும்.",
+          "start": 7.8259,
+          "end": 8.6818,
+          "lines": [
+            "book பண்ணும்."
+          ],
+          "words": [
+            {
+              "text": "book",
+              "start": 7.8259,
+              "end": 8.2338
+            },
+            {
+              "text": "பண்ணும்",
+              "start": 8.2538,
+              "end": 8.6618
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tools",
+      "start": 40.5097,
+      "end": 45.2868,
+      "duration": 4.7771,
+      "voStart": 40.7697,
+      "voOffset": 0.26,
+      "audioDuration": 4.2571,
+      "cues": [
+        {
+          "text": "அதுக்கு browser,",
+          "start": 0.26,
+          "end": 1.2694,
+          "lines": [
+            "அதுக்கு browser,"
+          ],
+          "words": [
+            {
+              "text": "அதுக்கு",
+              "start": 0.26,
+              "end": 0.7447
+            },
+            {
+              "text": "browser",
+              "start": 0.7647,
+              "end": 1.2494
+            }
+          ]
+        },
+        {
+          "text": "code,",
+          "start": 1.4094,
+          "end": 1.7046,
+          "lines": [
+            "code,"
+          ],
+          "words": [
+            {
+              "text": "code",
+              "start": 1.4094,
+              "end": 1.6846
+            }
+          ]
+        },
+        {
+          "text": "files,",
+          "start": 1.8446,
+          "end": 2.3751,
+          "lines": [
+            "files,"
+          ],
+          "words": [
+            {
+              "text": "files",
+              "start": 1.8446,
+              "end": 2.3551
+            }
+          ]
+        },
+        {
+          "text": "inbox —",
+          "start": 2.5151,
+          "end": 3.1937,
+          "lines": [
+            "inbox —"
+          ],
+          "words": [
+            {
+              "text": "inbox",
+              "start": 2.5151,
+              "end": 2.8344
+            },
+            {
+              "text": "—",
+              "start": 2.8544,
+              "end": 3.1737
+            }
+          ]
+        },
+        {
+          "text": "எல்லாமே tools.",
+          "start": 3.3337,
+          "end": 4.5171,
+          "lines": [
+            "எல்லாமே tools."
+          ],
+          "words": [
+            {
+              "text": "எல்லாமே",
+              "start": 3.3337,
+              "end": 3.9054
+            },
+            {
+              "text": "tools",
+              "start": 3.9254,
+              "end": 4.4971
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "guardrails",
+      "start": 45.2868,
+      "end": 51.065,
+      "duration": 5.7783,
+      "voStart": 45.5468,
+      "voOffset": 0.26,
+      "audioDuration": 5.2583,
+      "cues": [
+        {
+          "text": "ஆனா இது magic இல்ல.",
+          "start": 0.26,
+          "end": 1.9897,
+          "lines": [
+            "ஆனா இது magic இல்ல."
+          ],
+          "words": [
+            {
+              "text": "ஆனா",
+              "start": 0.26,
+              "end": 0.6724
+            },
+            {
+              "text": "இது",
+              "start": 0.6924,
+              "end": 1.1049
+            },
+            {
+              "text": "magic",
+              "start": 1.1249,
+              "end": 1.5373
+            },
+            {
+              "text": "இல்ல",
+              "start": 1.5573,
+              "end": 1.9697
+            }
+          ]
+        },
+        {
+          "text": "தேவைப்பட்டா நிற்கும்.",
+          "start": 2.1298,
+          "end": 3.4861,
+          "lines": [
+            "தேவைப்பட்டா நிற்கும்."
+          ],
+          "words": [
+            {
+              "text": "தேவைப்பட்டா",
+              "start": 2.1298,
+              "end": 2.7879
+            },
+            {
+              "text": "நிற்கும்",
+              "start": 2.8079,
+              "end": 3.4661
+            }
+          ]
+        },
+        {
+          "text": "கேட்கும்.",
+          "start": 3.6261,
+          "end": 4.1681,
+          "lines": [
+            "கேட்கும்."
+          ],
+          "words": [
+            {
+              "text": "கேட்கும்",
+              "start": 3.6261,
+              "end": 4.1481
+            }
+          ]
+        },
+        {
+          "text": "அதுதான் guardrails.",
+          "start": 4.3081,
+          "end": 5.5183,
+          "lines": [
+            "அதுதான் guardrails."
+          ],
+          "words": [
+            {
+              "text": "அதுதான்",
+              "start": 4.3081,
+              "end": 4.8932
+            },
+            {
+              "text": "guardrails",
+              "start": 4.9132,
+              "end": 5.4983
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "summary",
+      "start": 51.065,
+      "end": 57.0337,
+      "duration": 5.9686,
+      "voStart": 51.325,
+      "voOffset": 0.26,
+      "audioDuration": 5.4486,
+      "cues": [
+        {
+          "text": "Memory...",
+          "start": 0.26,
+          "end": 0.8411,
+          "lines": [
+            "Memory..."
+          ],
+          "words": [
+            {
+              "text": "Memory",
+              "start": 0.26,
+              "end": 0.8211
+            }
+          ]
+        },
+        {
+          "text": "tools...",
+          "start": 0.9811,
+          "end": 1.492,
+          "lines": [
+            "tools..."
+          ],
+          "words": [
+            {
+              "text": "tools",
+              "start": 0.9811,
+              "end": 1.472
+            }
+          ]
+        },
+        {
+          "text": "guardrails.",
+          "start": 1.632,
+          "end": 2.3532,
+          "lines": [
+            "guardrails."
+          ],
+          "words": [
+            {
+              "text": "guardrails",
+              "start": 1.632,
+              "end": 2.3332
+            }
+          ]
+        },
+        {
+          "text": "இந்த மூணும் சேர்ந்ததுதான் ஒரு AI Agent.",
+          "start": 2.4932,
+          "end": 5.7086,
+          "lines": [
+            "இந்த மூணும் சேர்ந்ததுதான் ஒரு AI Agent."
+          ],
+          "words": [
+            {
+              "text": "இந்த",
+              "start": 2.4932,
+              "end": 3.0091
+            },
+            {
+              "text": "மூணும்",
+              "start": 3.0291,
+              "end": 3.545
+            },
+            {
+              "text": "சேர்ந்ததுதான்",
+              "start": 3.565,
+              "end": 4.0809
+            },
+            {
+              "text": "ஒரு",
+              "start": 4.1009,
+              "end": 4.6168
+            },
+            {
+              "text": "AI",
+              "start": 4.6368,
+              "end": 5.1527
+            },
+            {
+              "text": "Agent",
+              "start": 5.1727,
+              "end": 5.6886
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "outro",
+      "start": 57.0337,
+      "end": 61.3625,
+      "duration": 4.3289,
+      "voStart": 57.2937,
+      "voOffset": 0.26,
+      "audioDuration": 2.4689,
+      "cues": [
+        {
+          "text": "Less chat.",
+          "start": 0.26,
+          "end": 0.9747,
+          "lines": [
+            "Less chat."
+          ],
+          "words": [
+            {
+              "text": "Less",
+              "start": 0.26,
+              "end": 0.5974
+            },
+            {
+              "text": "chat",
+              "start": 0.6174,
+              "end": 0.9547
+            }
+          ]
+        },
+        {
+          "text": "More done.",
+          "start": 1.1148,
+          "end": 1.8158,
+          "lines": [
+            "More done."
+          ],
+          "words": [
+            {
+              "text": "More",
+              "start": 1.1148,
+              "end": 1.4453
+            },
+            {
+              "text": "done",
+              "start": 1.4653,
+              "end": 1.7958
+            }
+          ]
+        },
+        {
+          "text": "அது ஒரு loop.",
+          "start": 1.9558,
+          "end": 2.7289,
+          "lines": [
+            "அது ஒரு loop."
+          ],
+          "words": [
+            {
+              "text": "அது",
+              "start": 1.9558,
+              "end": 2.1935
+            },
+            {
+              "text": "ஒரு",
+              "start": 2.2135,
+              "end": 2.4512
+            },
+            {
+              "text": "loop",
+              "start": 2.4712,
+              "end": 2.7089
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

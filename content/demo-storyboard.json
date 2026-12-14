@@ -1,0 +1,423 @@
+{
+  "project": {
+    "slug": "demo",
+    "title": "What is an AI Agent?",
+    "topic": "What is an AI Agent — a Tamil explainer for students and builders",
+    "description": "A voice-over driven motion graphics explainer. Chatbots answer. Agents act. The film breaks down the model + tools + loop anatomy with a live flight-booking example.",
+    "language": "ta",
+    "aspect": "16:9",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "voice": "ta-IN-ValluvarNeural"
+  },
+  "scenes": [
+    {
+      "slug": "hook",
+      "type": "title",
+      "section": "INTRODUCTION",
+      "preset": "maskReveal",
+      "background": "grid",
+      "narration": "நீங்க AI-ஐ நிறைய பயன்படுத்தியிருப்பீங்க. ஆனா ஒரு AI Agent-ஐ பயன்படுத்தியிருக்கீங்களா?",
+      "content": {
+        "eyebrow": "AGENT TAMIL — EXPLAINER 01",
+        "title": "AI-ஐ நிறைய பயன்படுத்தியிருப்பீங்க.",
+        "accent": "AGENT-ஐ?",
+        "subline": "ஒரு answer-க்கும், ஒரு வேலையை முடிப்பதற்கும் உள்ள வித்தியாசம்.",
+        "badge": "TEXT ONLY",
+        "chat": {
+          "user": "Plan my trip to Tokyo",
+          "assistant": [
+            "Sure — here's a plan:",
+            "1. Compare flights",
+            "2. Find hotels",
+            "3. Build an itinerary"
+          ],
+          "footer": "Now you do the rest."
+        },
+        "accentPrefix": "ஆனா ஒரு"
+      },
+      "voCues": [
+        "நீங்க AI-ஐ நிறைய பயன்படுத்தியிருப்பீங்க.",
+        "ஆனா ஒரு AI Agent-ஐ பயன்படுத்தியிருக்கீங்களா?"
+      ]
+    },
+    {
+      "slug": "definition",
+      "type": "definition",
+      "section": "DEFINITION",
+      "preset": "scaleReveal",
+      "background": "grid",
+      "narration": "ஒரு AI Agent-னா சும்மா ஒரு chat window இல்ல. அது ஒரு model... கூட tools... கூட ஒரு loop.",
+      "content": {
+        "eyebrow": "02 — DEFINITION",
+        "title": "ஒரு AI Agent =",
+        "subline": "Chat window இல்ல. ஒரு வேலை செய்யும் system.",
+        "stamp": "A MODEL THAT ACTS.",
+        "formula": [
+          {
+            "label": "MODEL",
+            "tamil": "புரிந்து கொள்ளும்",
+            "detail": "language · reasoning"
+          },
+          {
+            "label": "TOOLS",
+            "tamil": "உலகில் செயல்படும்",
+            "detail": "browser · code · files"
+          },
+          {
+            "label": "LOOP",
+            "tamil": "மறுபடியும் முயற்சிக்கும்",
+            "detail": "observe · act · repeat"
+          }
+        ]
+      },
+      "voCues": [
+        "ஒரு AI Agent-னா சும்மா ஒரு chat window இல்ல.",
+        "அது ஒரு model...",
+        "கூட tools...",
+        "கூட ஒரு loop."
+      ]
+    },
+    {
+      "slug": "loop",
+      "type": "loop",
+      "section": "THE LOOP",
+      "preset": "nodeActivation",
+      "background": "orbit",
+      "narration": "அது screen-ஐ observe பண்ணும். think பண்ணும். act பண்ணும். மறுபடியும் repeat பண்ணும்.",
+      "content": {
+        "eyebrow": "03 — THE LOOP",
+        "title": "Observe. Think.",
+        "accent": "Act. Repeat.",
+        "subline": "ஒவ்வொரு step-ம் screen-ல தெரியும்.",
+        "nodes": [
+          {
+            "label": "OBSERVE",
+            "tamil": "பார்க்கும்",
+            "detail": "screen · data · result"
+          },
+          {
+            "label": "THINK",
+            "tamil": "யோசிக்கும்",
+            "detail": "plan · decide · check"
+          },
+          {
+            "label": "ACT",
+            "tamil": "செய்யும்",
+            "detail": "click · type · call"
+          }
+        ],
+        "screen": [
+          "Reading the page…",
+          "Planning next step…",
+          "Clicking “Compare”…",
+          "Checking the result…"
+        ]
+      },
+      "voCues": [
+        "அது screen-ஐ observe பண்ணும்.",
+        "think பண்ணும்.",
+        "act பண்ணும்.",
+        "மறுபடியும் repeat பண்ணும்."
+      ]
+    },
+    {
+      "slug": "compare",
+      "type": "compare",
+      "section": "COMPARISON",
+      "preset": "splitScreen",
+      "background": "split",
+      "narration": "Chatbot உங்களுக்கு answer சொல்லும். Agent உங்களுக்காக வேலை செய்யும்.",
+      "content": {
+        "eyebrow": "04 — CHATBOT vs AGENT",
+        "title": "Answer இல்ல. Action.",
+        "left": {
+          "label": "CHATBOT",
+          "tamil": "சொல்லும்.",
+          "query": "Book a cheap flight",
+          "reply": [
+            "Here are 6 steps…",
+            "Compare prices.",
+            "Choose a date.",
+            "Fill the form."
+          ],
+          "footer": "You do the work"
+        },
+        "right": {
+          "label": "AGENT",
+          "tamil": "செய்யும்.",
+          "goal": "Book a cheap flight",
+          "steps": [
+            "Search",
+            "Compare",
+            "Book"
+          ],
+          "footer": "It does the work"
+        },
+        "verdict": "ANSWER  →  ACTION"
+      },
+      "voCues": [
+        "Chatbot உங்களுக்கு answer சொல்லும்.",
+        "Agent உங்களுக்காக வேலை செய்யும்."
+      ]
+    },
+    {
+      "slug": "workflow",
+      "type": "workflow",
+      "section": "WORKFLOW",
+      "preset": "drawLine",
+      "background": "grid",
+      "narration": "நீங்க ஒரு goal கொடுத்தா, அது plan போட்டு, browser-ஐ திறந்து, search பண்ணி, compare பண்ணும்.",
+      "content": {
+        "eyebrow": "05 — WORKFLOW",
+        "title": "Goal இருந்தா, plan வரும்.",
+        "subline": "ஒரு task-ஐ step-ஆ பிரிக்கும்.",
+        "goal": "Book the cheapest flight · Chennai → Singapore",
+        "steps": [
+          {
+            "label": "UNDERSTAND",
+            "tamil": "goal-ஐ பிரிக்கும்"
+          },
+          {
+            "label": "PLAN",
+            "tamil": "steps போடும்"
+          },
+          {
+            "label": "BROWSE",
+            "tamil": "browser திறக்கும்"
+          },
+          {
+            "label": "COMPARE",
+            "tamil": "option பார்க்கும்"
+          },
+          {
+            "label": "DECIDE",
+            "tamil": "சரியானதை தேர்ந்தெடுக்கும்"
+          }
+        ],
+        "browser": {
+          "query": "cheapest flight Chennai to Singapore",
+          "rows": [
+            {
+              "airline": "IndiGo",
+              "price": "₹18,420",
+              "time": "08:40 — 11:55"
+            },
+            {
+              "airline": "AirAsia",
+              "price": "₹19,850",
+              "time": "13:10 — 16:25"
+            },
+            {
+              "airline": "Singapore Airlines",
+              "price": "₹24,900",
+              "time": "21:05 — 00:20"
+            }
+          ]
+        }
+      },
+      "voCues": [
+        "நீங்க ஒரு goal கொடுத்தா,",
+        "அது plan போட்டு,",
+        "browser-ஐ திறந்து,",
+        "search பண்ணி,",
+        "compare பண்ணும்."
+      ]
+    },
+    {
+      "slug": "practice",
+      "type": "demo",
+      "section": "IN PRACTICE",
+      "preset": "cameraPush",
+      "background": "spotlight",
+      "narration": "உதாரணமா, cheapest flight book பண்ண சொன்னா... அது flights பார்த்து, price compare பண்ணி, உங்க approval கேட்டு, book பண்ணும்.",
+      "content": {
+        "eyebrow": "06 — IN PRACTICE",
+        "title": "Book the cheapest flight.",
+        "subline": "Search முதல் booking வரை — ஒரே run.",
+        "goal": "Book the cheapest flight · Chennai → Singapore",
+        "browser": {
+          "query": "cheapest flight Chennai → Singapore",
+          "rows": [
+            {
+              "airline": "IndiGo",
+              "price": "₹18,420",
+              "time": "08:40 — 11:55",
+              "tag": "BEST PRICE"
+            },
+            {
+              "airline": "AirAsia",
+              "price": "₹19,850",
+              "time": "13:10 — 16:25"
+            },
+            {
+              "airline": "Singapore Airlines",
+              "price": "₹24,900",
+              "time": "21:05 — 00:20"
+            }
+          ]
+        },
+        "approval": {
+          "title": "Book this flight?",
+          "detail": "IndiGo · MAA → SIN · Fri, 14 Mar",
+          "price": "₹18,420",
+          "note": "Agent approval கேட்கிறது"
+        },
+        "result": {
+          "label": "BOOKED",
+          "code": "AT-4821",
+          "detail": "Chennai → Singapore · Fri, 14 Mar"
+        }
+      },
+      "voCues": [
+        "உதாரணமா, cheapest flight book பண்ண சொன்னா...",
+        "அது flights பார்த்து,",
+        "price compare பண்ணி,",
+        "உங்க approval கேட்டு,",
+        "book பண்ணும்."
+      ]
+    },
+    {
+      "slug": "tools",
+      "type": "tools",
+      "section": "TOOLS",
+      "preset": "stagger",
+      "background": "grid",
+      "narration": "அதுக்கு browser, code, files, inbox — எல்லாமே tools.",
+      "content": {
+        "eyebrow": "07 — TOOLS",
+        "title": "Tools இல்லாம agent இல்ல.",
+        "subline": "Model மூளை. Tools கைகள்.",
+        "note": "HANDS, NOT JUST A BRAIN.",
+        "tools": [
+          {
+            "key": "browser",
+            "label": "BROWSER",
+            "tamil": "எதையும் படிக்கலாம்",
+            "detail": "search · navigate · extract"
+          },
+          {
+            "key": "code",
+            "label": "CODE",
+            "tamil": "எதையும் இயக்கலாம்",
+            "detail": "run · test · automate"
+          },
+          {
+            "key": "files",
+            "label": "FILES",
+            "tamil": "எதையும் மாற்றலாம்",
+            "detail": "read · write · organize"
+          },
+          {
+            "key": "inbox",
+            "label": "INBOX",
+            "tamil": "எதையும் அனுப்பலாம்",
+            "detail": "draft · send · reply"
+          }
+        ]
+      },
+      "voCues": [
+        "அதுக்கு browser,",
+        "code,",
+        "files,",
+        "inbox —",
+        "எல்லாமே tools."
+      ]
+    },
+    {
+      "slug": "guardrails",
+      "type": "mechanics",
+      "section": "GUARDRAILS",
+      "preset": "blurReveal",
+      "background": "spotlight",
+      "narration": "ஆனா இது magic இல்ல. தேவைப்பட்டா நிற்கும். கேட்கும். அதுதான் guardrails.",
+      "content": {
+        "eyebrow": "08 — GUARDRAILS",
+        "title": "Not magic.",
+        "accent": "Just a loop.",
+        "subline": "தேவைப்பட்டா நிற்கும். கேட்கும்.",
+        "approval": {
+          "title": "Send this email?",
+          "detail": "To: 12 clients · Subject: March update",
+          "action": "Needs approval",
+          "note": "No permission, no action."
+        },
+        "notes": [
+          "Every step is visible",
+          "You approve risky actions",
+          "It stops when it should"
+        ]
+      },
+      "voCues": [
+        "ஆனா இது magic இல்ல.",
+        "தேவைப்பட்டா நிற்கும்.",
+        "கேட்கும்.",
+        "அதுதான் guardrails."
+      ]
+    },
+    {
+      "slug": "summary",
+      "type": "summary",
+      "section": "ANATOMY",
+      "preset": "stagger",
+      "background": "grid",
+      "narration": "Memory... tools... guardrails. இந்த மூணும் சேர்ந்ததுதான் ஒரு AI Agent.",
+      "content": {
+        "eyebrow": "09 — ANATOMY",
+        "title": "ஒரு AI Agent-ன் மூன்று பாகங்கள்.",
+        "formula": "MODEL + MEMORY + TOOLS + GUARDRAILS",
+        "pillars": [
+          {
+            "label": "MEMORY",
+            "tamil": "நினைவு",
+            "detail": "முன்பு என்ன நடந்தது"
+          },
+          {
+            "label": "TOOLS",
+            "tamil": "கருவிகள்",
+            "detail": "உலகில் என்ன செய்யலாம்"
+          },
+          {
+            "label": "GUARDRAILS",
+            "tamil": "எல்லைகள்",
+            "detail": "எங்கே நிற்க வேண்டும்"
+          }
+        ]
+      },
+      "voCues": [
+        "Memory...",
+        "tools...",
+        "guardrails.",
+        "இந்த மூணும் சேர்ந்ததுதான் ஒரு AI Agent."
+      ]
+    },
+    {
+      "slug": "outro",
+      "type": "outro",
+      "section": "OUTRO",
+      "preset": "maskReveal",
+      "background": "minimal",
+      "narration": "Less chat. More done. அது ஒரு loop.",
+      "content": {
+        "eyebrow": "10 — OUTRO",
+        "title": "Less chat.",
+        "accent": "More done.",
+        "brand": "AGENT TAMIL",
+        "tagline": "AI, explained in Tamil.",
+        "next": "NEXT — BUILD YOUR FIRST AI AGENT",
+        "chips": [
+          "OBSERVE",
+          "THINK",
+          "ACT",
+          "REPEAT"
+        ]
+      },
+      "voCues": [
+        "Less chat.",
+        "More done.",
+        "அது ஒரு loop."
+      ]
+    }
+  ]
+}

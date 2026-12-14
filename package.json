@@ -1,0 +1,51 @@
+{
+  "name": "agent-tamil-motion-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Voice-over driven Tamil motion graphics studio. Remotion + FFmpeg + Whisper + SQLite.",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c green,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "tsx watch server/index.ts",
+    "dev:web": "vite --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "remotion": "remotion studio src/remotion/index.ts",
+    "seed": "tsx scripts/seed-demo.ts",
+    "demo:audio": "python scripts/build_demo_vo.py",
+    "render:demo": "tsx scripts/render-cli.ts"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.0",
+    "@remotion/cli": "^4.0.0",
+    "@remotion/player": "^4.0.0",
+    "@remotion/renderer": "^4.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "ffprobe-static": "^3.1.0",
+    "framer-motion": "^11.18.2",
+    "lucide-react": "^0.468.0",
+    "multer": "^2.0.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.1.1",
+    "remotion": "^4.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

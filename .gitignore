@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.env
+data/*
+!data/.gitkeep
+projects/*
+!projects/.gitkeep
+out/*
+!out/.gitkeep
+# Only the demo voice-over ships in the repo (fresh clones play the demo
+# out of the box). User project audio stays local.
+public/projects/*
+!public/projects/.gitkeep
+!public/projects/demo/
+public/projects/demo/*
+!public/projects/demo/audio/
+public/projects/demo/audio/*
+!public/projects/demo/audio/voiceover.wav
+*.log
+.DS_Store

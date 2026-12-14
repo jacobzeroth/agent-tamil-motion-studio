@@ -1,0 +1,328 @@
+export type Language = "ta" | "en" | "ta-en";
+export type Aspect = "16:9" | "9:16" | "1:1";
+
+/** Per-project color scheme. All values are hex strings. */
+export interface ColorScheme {
+  /** Primary brand color — buttons, accents, progress, key highlights */
+  accent: string;
+  /** Lighter variant of accent — hover states, secondary highlights */
+  accent2: string;
+  /** Soft background with accent tint — badges, subtle fills */
+  accentSoft: string;
+  /** Border/divider with accent tint — focus rings, active borders */
+  accentLine: string;
+  /** Main background — stage, app shell */
+  bg: string;
+  /** Elevated panels — cards, sidebars, modals */
+  panel: string;
+  /** Surface — inputs, wells, raised elements */
+  surface: string;
+  /** Dividers, borders, subtle lines */
+  line: string;
+  /** Primary text — headings, body */
+  ink: string;
+  /** Secondary text — labels, metadata, muted content */
+  muted: string;
+}
+
+export const DEFAULT_COLOR_SCHEME: ColorScheme = {
+  accent: "#10B981",
+  accent2: "#34D399",
+  accentSoft: "rgba(16,185,129,0.12)",
+  accentLine: "rgba(16,185,129,0.42)",
+  bg: "#101413",
+  panel: "#171D1A",
+  surface: "#202824",
+  line: "#303A34",
+  ink: "#F5F5F5",
+  muted: "#A1A1AA",
+};
+
+export const SCENE_TYPES = [
+  "title",
+  "definition",
+  "loop",
+  "compare",
+  "workflow",
+  "demo",
+  "tools",
+  "mechanics",
+  "summary",
+  "outro",
+  "concept",
+  "keyword",
+  "stat",
+  "steps",
+] as const;
+
+export type SceneType = (typeof SCENE_TYPES)[number];
+
+export type Preset =
+  | "fadeIn"
+  | "slideUp"
+  | "scaleReveal"
+  | "blurReveal"
+  | "typewriter"
+  | "maskReveal"
+  | "drawLine"
+  | "nodeActivation"
+  | "stagger"
+  | "splitScreen"
+  | "cameraPush"
+  | "cameraPull";
+
+export const PRESETS: Preset[] = [
+  "fadeIn",
+  "slideUp",
+  "scaleReveal",
+  "blurReveal",
+  "typewriter",
+  "maskReveal",
+  "drawLine",
+  "nodeActivation",
+  "stagger",
+  "splitScreen",
+  "cameraPush",
+  "cameraPull",
+];
+
+export interface CueWord {
+  text: string;
+  start: number;
+  end: number;
+}
+
+/** Cue times are seconds, local to the narration segment of a scene. */
+export interface SubtitleCue {
+  text: string;
+  start: number;
+  end: number;
+  lines: string[];
+  words: CueWord[];
+}
+
+export interface FormulaItem {
+  label: string;
+  tamil?: string;
+  detail?: string;
+}
+
+export interface StepItem {
+  label: string;
+  tamil?: string;
+  detail?: string;
+}
+
+export interface ChatMock {
+  user: string;
+  assistant: string[];
+  footer?: string;
+}
+
+export interface ComparisonSide {
+  label: string;
+  tamil: string;
+  query?: string;
+  reply?: string[];
+  goal?: string;
+  steps?: string[];
+  footer?: string;
+}
+
+export interface BrowserRow {
+  airline: string;
+  price: string;
+  time: string;
+  tag?: string;
+}
+
+export interface BrowserMock {
+  query: string;
+  rows: BrowserRow[];
+}
+
+export interface ApprovalMock {
+  title: string;
+  detail: string;
+  price?: string;
+  action?: string;
+  note?: string;
+}
+
+export interface ToolItem {
+  key: "browser" | "code" | "files" | "inbox";
+  label: string;
+  tamil: string;
+  detail?: string;
+}
+
+export interface PillarItem {
+  label: string;
+  tamil: string;
+  detail: string;
+}
+
+/**
+ * Scene copy is intentionally a flexible, validated document. The renderer
+ * supplies polished defaults for every field, so a new storyboard can never
+ * produce a blank frame.
+ */
+export interface SceneContent {
+  eyebrow?: string;
+  title?: string;
+  accent?: string;
+  accentPrefix?: string;
+  subline?: string;
+  badge?: string;
+  kicker?: string;
+  stamp?: string;
+  chat?: ChatMock;
+  formula?: FormulaItem[] | string;
+  nodes?: { label: string; tamil?: string; detail?: string }[];
+  screen?: string[];
+  points?: { label: string; tamil?: string; detail?: string }[];
+  /** Keyword scene: the term being explained. */
+  term?: string;
+  /** Keyword scene: one-line meaning of the term. */
+  gloss?: string;
+  /** Keyword scene: short supporting phrases. */
+  examples?: string[];
+  /** Stat scene: comparison bars. */
+  bars?: { label: string; value: number; display?: string }[];
+  left?: ComparisonSide;
+  right?: ComparisonSide;
+  verdict?: string;
+  goal?: string;
+  steps?: StepItem[];
+  browser?: BrowserMock;
+  approval?: ApprovalMock;
+  result?: { label: string; code: string; detail?: string };
+  tools?: ToolItem[];
+  note?: string;
+  big?: string[];
+  notes?: string[];
+  pillars?: PillarItem[];
+  brand?: string;
+  tagline?: string;
+  next?: string;
+  chips?: string[];
+  [key: string]: unknown;
+}
+
+export interface ProjectRecord {
+  id: string;
+  slug: string;
+  title: string;
+  topic: string;
+  description: string;
+  language: Language;
+  aspect: Aspect;
+  width: number;
+  height: number;
+  fps: number;
+  status: "draft" | "analyzed" | "storyboard" | "rendering" | "rendered" | "error";
+  script?: string;
+  voiceover: string | null;
+  voDurationMs: number;
+  leadMs: number;
+  tailMs: number;
+  subtitles: boolean;
+  transcript: TranscriptWord[];
+  transcriptSegments?: TranscriptSegment[];
+  waveform: number[];
+  /** Optional per-project color scheme. Falls back to DEFAULT_COLOR_SCHEME. */
+  colorScheme?: ColorScheme;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SceneRecord {
+  id: string;
+  projectId: string;
+  index: number;
+  slug: string;
+  type: SceneType;
+  section: string;
+  preset: Preset;
+  background: string;
+  narration: string;
+  content: SceneContent;
+  /** Audio-local cue timings (seconds from start of this scene's narration). */
+  cues: SubtitleCue[];
+  /** Absolute scene window in the source recording, when known. */
+  startMs?: number | null;
+  endMs?: number | null;
+  audioSegment: string | null;
+  audioDurationMs: number;
+  gapAfterMs: number;
+  locked: boolean;
+}
+
+export interface TimelineScene extends SceneRecord {
+  startSec: number;
+  endSec: number;
+  durationSec: number;
+  /** Seconds from scene start to the beginning of its narration. */
+  voOffsetSec: number;
+  /** Cues re-based to the visual scene start. */
+  cues: SubtitleCue[];
+}
+
+export interface TimelineCue extends SubtitleCue {
+  id: string;
+  sceneId: string;
+  sceneIndex: number;
+  globalStart: number;
+  globalEnd: number;
+}
+
+export interface Timeline {
+  fps: number;
+  width: number;
+  height: number;
+  durationSec: number;
+  durationInFrames: number;
+  audioSrc: string;
+  projectId: string;
+  title: string;
+  brand: string;
+  aspect: Aspect;
+  /** Resolved color scheme for this render (project scheme or default). */
+  colorScheme: ColorScheme;
+  scenes: TimelineScene[];
+  cues: TimelineCue[];
+}
+
+export interface RenderJob {
+  id: string;
+  projectId: string;
+  kind: "render" | "transcribe" | "analyze";
+  status: "queued" | "running" | "done" | "error" | "cancelled";
+  progress: number;
+  message: string;
+  output: string | null;
+  error: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface TranscriptWord {
+  text: string;
+  start: number;
+  end: number;
+  confidence?: number;
+}
+
+export interface TranscriptSegment {
+  text: string;
+  start: number;
+  end: number;
+  words: TranscriptWord[];
+}
+
+export interface ProjectDetail {
+  project: ProjectRecord;
+  scenes: SceneRecord[];
+  jobs: RenderJob[];
+  renders: { id: string; path: string; aspect: string; createdAt: string }[];
+}

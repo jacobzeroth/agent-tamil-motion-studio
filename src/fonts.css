@@ -1,0 +1,4 @@
+/* Vendored Google Fonts. See scripts/fetch_fonts.py */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:block;src:url('/fonts/inter.woff2') format('woff2')}
+@font-face{font-family:'Noto Sans Tamil';font-style:normal;font-weight:100 900;font-display:block;src:url('/fonts/noto-sans-tamil.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 700;font-display:block;src:url('/fonts/jetbrains-mono.woff2') format('woff2')}
