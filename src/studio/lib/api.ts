@@ -19,6 +19,29 @@ import type {
   StudioSettings,
 } from "../../shared/api";
 
+declare global {
+  interface Window {
+    __API_BASE__?: string;
+  }
+}
+
+/**
+ * API origin. Empty (same-origin) normally; the single-file HTML build opened
+ * via file:// talks to the local API server on :4317. Override anytime with
+ * `window.__API_BASE__` before the bundle loads.
+ */
+export function apiBase(): string {
+  if (typeof window !== "undefined") {
+    if (window.__API_BASE__) return window.__API_BASE__.replace(/\/+$/, "");
+    if (window.location.protocol === "file:") return "http://127.0.0.1:4317";
+  }
+  return "";
+}
+
+export function apiUrl(path: string): string {
+  return `${apiBase()}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
 export class ApiError extends Error {
   status: number;
 
@@ -32,7 +55,7 @@ export class ApiError extends Error {
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(path, init);
+    response = await fetch(apiUrl(path), init);
   } catch (error) {
     throw new ApiError(
       0,
@@ -164,10 +187,10 @@ export const api = {
   providers: () =>
     request<{ providers: ProviderStatus[]; activeProvider: string }>("/api/providers"),
 
-  srtUrl: (id: string) => `/api/projects/${encodeURIComponent(id)}/srt`,
+  srtUrl: (id: string) => apiUrl(`/api/projects/${encodeURIComponent(id)}/srt`),
 
   renderUrl: (render: Pick<RenderRecord, "path">) =>
-    `/files/${render.path.replace(/^out\//, "")}`,
+    apiUrl(`/files/${render.path.replace(/^out\//, "")}`),
 };
 
 export type {

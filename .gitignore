@@ -1,5 +1,6 @@
 node_modules/
 dist/
+agent-tamil-studio.html
 .env
 data/*
 !data/.gitkeep

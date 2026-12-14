@@ -9,6 +9,7 @@
     "dev:api": "tsx watch server/index.ts",
     "dev:web": "vite --port 5173",
     "build": "tsc --noEmit && vite build",
+    "build:html": "tsc --noEmit && vite build && node scripts/inline-html.mjs",
     "remotion": "remotion studio src/remotion/index.ts",
     "seed": "tsx scripts/seed-demo.ts",
     "demo:audio": "python scripts/build_demo_vo.py",
