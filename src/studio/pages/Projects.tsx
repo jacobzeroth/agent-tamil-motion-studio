@@ -19,7 +19,6 @@ import {
   Button,
   ConfirmDialog,
   EmptyState,
-  IconButton,
   Input,
   Panel,
   SectionLabel,
@@ -207,14 +206,17 @@ export function ProjectsPage() {
                   >
                     Open <ArrowUpRight size={12} />
                   </Link>
-                  <IconButton
-                    label={project.slug === "demo" ? "The demo project cannot be deleted" : "Delete project"}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    icon={<Trash2 size={13} />}
                     disabled={project.slug === "demo"}
+                    title={project.slug === "demo" ? "The demo project cannot be deleted" : "Delete project"}
                     onClick={() => setPendingDelete(project)}
-                    className="hover:border-danger/30 hover:bg-danger/10 hover:text-danger"
+                    className="hover:bg-danger/10 hover:text-danger"
                   >
-                    <Trash2 size={14} />
-                  </IconButton>
+                    Delete
+                  </Button>
                 </div>
               </div>
             ))}

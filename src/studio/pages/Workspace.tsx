@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Player, type PlayerRef } from "@remotion/player";
 import {
   AlertTriangle,
@@ -21,6 +21,7 @@ import {
   Sparkles,
   Smartphone,
   Square,
+  Trash2,
   UploadCloud,
   Wand2,
   X,
@@ -46,6 +47,7 @@ import { ErrorBoundary } from "../components/ErrorBoundary";
 import { SceneInspector } from "../components/SceneInspector";
 import {
   Button,
+  ConfirmDialog,
   Divider,
   EmptyState,
   Field,
@@ -580,11 +582,16 @@ function ProjectTab({
   project,
   saving,
   onSave,
+  onDelete,
 }: {
   project: ProjectRecord;
   saving: boolean;
   onSave: (patch: Partial<ProjectRecord>) => Promise<void>;
+  onDelete: () => Promise<boolean>;
 }) {
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const isDemo = project.slug === "demo";
   const [title, setTitle] = useState(project.title);
   const [topic, setTopic] = useState(project.topic);
   const [description, setDescription] = useState(project.description);
@@ -738,7 +745,41 @@ function ProjectTab({
             </div>
           </div>
         </Panel>
+        <Panel className="border-danger/30 bg-danger/5 p-4">
+          <SectionLabel color="text-danger">Danger zone</SectionLabel>
+          <p className="mt-2 text-[11px] leading-relaxed text-muted">
+            {isDemo
+              ? "The demo project is protected and cannot be deleted."
+              : "Permanently delete this project, its scenes, jobs, recordings, and rendered MP4s. This cannot be undone."}
+          </p>
+          <Button
+            variant="danger"
+            size="sm"
+            icon={<Trash2 size={13} />}
+            disabled={isDemo}
+            onClick={() => setConfirmDelete(true)}
+            className="mt-3"
+          >
+            Delete project
+          </Button>
+        </Panel>
       </div>
+      <ConfirmDialog
+        open={confirmDelete}
+        title={`Delete “${project.title}”?`}
+        description="Scenes, jobs, render records, project files, recordings, and finished MP4s for this project will be removed from disk. This cannot be undone."
+        confirmLabel="Delete project"
+        loading={deleting}
+        onConfirm={() => {
+          setDeleting(true);
+          void onDelete()
+            .then((ok) => {
+              if (ok) setConfirmDelete(false);
+            })
+            .finally(() => setDeleting(false));
+        }}
+        onCancel={() => setConfirmDelete(false)}
+      />
     </div>
   );
 }
@@ -747,6 +788,7 @@ export function WorkspacePage() {
   const { id = "" } = useParams();
   const [searchParams] = useSearchParams();
   const initialSceneRef = useRef(searchParams.get("scene"));
+  const navigate = useNavigate();
   const toast = useToast();
   const playerRef = useRef<PlayerRef>(null);
 
@@ -1039,6 +1081,19 @@ export function WorkspacePage() {
       toast.push({ title: "Could not save project", description: messageOf(error), tone: "error" });
     } finally {
       setSavingProject(false);
+    }
+  };
+
+  const handleDeleteProject = async (): Promise<boolean> => {
+    if (!id || !project) return false;
+    try {
+      await api.deleteProject(id);
+      toast.push({ title: "Project deleted", description: project.title, tone: "success" });
+      navigate("/projects");
+      return true;
+    } catch (error) {
+      toast.push({ title: "Could not delete project", description: messageOf(error), tone: "error" });
+      return false;
     }
   };
 
@@ -1396,6 +1451,7 @@ export function WorkspacePage() {
                     project={project}
                     saving={savingProject}
                     onSave={handleSaveProject}
+                    onDelete={handleDeleteProject}
                   />
                 ) : null}
               </div>
