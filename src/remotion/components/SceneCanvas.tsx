@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import type { TimelineScene } from "../../shared/types";
 import { COLORS } from "../theme";
+import { ImageKenBurns, ImageBackground } from "./ImageKenBurns";
 
 export function SceneCanvas({
   scene,
@@ -40,6 +41,18 @@ export function SceneCanvas({
           justifyContent: portrait ? "center" : "flex-start",
         }}
       >
+        {/* Real image background with Ken Burns / zoom/pan effects */}
+        {(scene.content.image || scene.content.gallery) && (
+          <ImageBackground
+            image={scene.content.image}
+            gallery={scene.content.gallery}
+            kenBurns={scene.content.kenBurns}
+            durationInFrames={Math.max(1, Math.round(scene.durationSec * fps))}
+            fps={fps}
+            width={width}
+            height={height}
+          />
+        )}
         {children}
       </div>
     </AbsoluteFill>

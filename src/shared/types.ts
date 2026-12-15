@@ -90,7 +90,15 @@ export type Preset =
   | "stagger"
   | "splitScreen"
   | "cameraPush"
-  | "cameraPull";
+  | "cameraPull"
+  | "kenBurns"
+  | "zoomIn"
+  | "zoomOut"
+  | "panLeft"
+  | "panRight"
+  | "panUp"
+  | "panDown"
+  | "dollyZoom";
 
 export const PRESETS: Preset[] = [
   "fadeIn",
@@ -105,6 +113,14 @@ export const PRESETS: Preset[] = [
   "splitScreen",
   "cameraPush",
   "cameraPull",
+  "kenBurns",
+  "zoomIn",
+  "zoomOut",
+  "panLeft",
+  "panRight",
+  "panUp",
+  "panDown",
+  "dollyZoom",
 ];
 
 export interface CueWord {
@@ -188,6 +204,58 @@ export interface PillarItem {
  * supplies polished defaults for every field, so a new storyboard can never
  * produce a blank frame.
  */
+/** Ken Burns / zoom/pan settings for image-based scenes. */
+export interface ImageKenBurns {
+  /** Image URL (local /public, /projects, or external https). */
+  imageUrl?: string;
+  /** Ken Burns: start scale (1.0 = fit). */
+  scaleStart?: number;
+  /** Ken Burns: end scale. */
+  scaleEnd?: number;
+  /** Ken Burns: start X offset (0-1, relative to image). */
+  xStart?: number;
+  /** Ken Burns: end X offset. */
+  xEnd?: number;
+  /** Ken Burns: start Y offset. */
+  yStart?: number;
+  /** Ken Burns: end Y offset. */
+  yEnd?: number;
+  /** Ken Burns duration override (seconds). */
+  duration?: number;
+  /** Focal point for zoom (0-1 each). */
+  focalX?: number;
+  focalY?: number;
+  /** Blur background when image doesn't fill frame. */
+  blurBackground?: boolean;
+  /** Overlay opacity (0-1). */
+  overlayOpacity?: number;
+  /** Overlay color. */
+  overlayColor?: string;
+}
+
+/** Image source for real photos. */
+export interface ImageSource {
+  /** Primary image URL. */
+  url: string;
+  /** Attribution text. */
+  attribution?: string;
+  /** Alt text for accessibility. */
+  alt?: string;
+  /** Ken Burns settings. */
+  kenBurns?: ImageKenBurns;
+  /** Fallback color if image fails. */
+  fallbackColor?: string;
+}
+
+/** Gallery of images for a scene. */
+export interface ImageGallery {
+  images: ImageSource[];
+  /** Transition between images. */
+  transition?: "crossfade" | "slide" | "zoom" | "cut";
+  /** Auto-advance interval (seconds). */
+  interval?: number;
+}
+
 export interface SceneContent {
   eyebrow?: string;
   title?: string;
@@ -229,6 +297,14 @@ export interface SceneContent {
   tagline?: string;
   next?: string;
   chips?: string[];
+  /** Real image support for photo/video backgrounds. */
+  image?: ImageSource;
+  /** Gallery of images for carousel/sequence. */
+  gallery?: ImageGallery;
+  /** Ken Burns / zoom/pan animation settings. */
+  kenBurns?: ImageKenBurns;
+  /** MotionBrief from project (copied to scene for renderer). */
+  motionBrief?: MotionBrief;
   [key: string]: unknown;
 }
 
