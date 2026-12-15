@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import time
 from typing import Any, Iterable
@@ -53,6 +54,42 @@ def serialise_words(words: Iterable[Any]) -> list[dict[str, Any]]:
     return output
 
 
+def clean_loop_token(token: str) -> str:
+    """Truncate intra-token repetition loops like 'கார்க்கார்க்கார்க்கார்'."""
+    previous = None
+    current = token
+    while previous != current:
+        previous = current
+        current = re.sub(r"(.{2,5}?)\1{3,}", r"\1", current)
+    return current
+
+
+def clean_repeated_words(words: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Collapse runs of the same word repeated 3+ times (Whisper loops)."""
+    cleaned = []
+    for word in words:
+        text = clean_loop_token(str(word.get("text", "")).strip())
+        if not text:
+            continue
+        entry = dict(word)
+        entry["text"] = text
+        key = text.strip(" .,;:!?\"'“”()[]").lower()
+        run = 0
+        for prev in reversed(cleaned):
+            prev_key = str(prev.get("text", "")).strip(" .,;:!?\"'“”()[]").lower()
+            if prev_key == key and key:
+                run += 1
+            else:
+                break
+        if run >= 2:
+            # Extend the kept occurrence over the dropped repeats' time span.
+            if cleaned:
+                cleaned[-1]["end"] = entry.get("end", cleaned[-1].get("end", 0))
+            continue
+        cleaned.append(entry)
+    return cleaned
+
+
 def run_faster_whisper(args: argparse.Namespace) -> dict[str, Any]:
     from faster_whisper import WhisperModel  # type: ignore
 
@@ -68,17 +105,24 @@ def run_faster_whisper(args: argparse.Namespace) -> dict[str, Any]:
     log("Model loaded. Transcribing…")
     emit_progress(8)
 
-    segments_iter, info = model.transcribe(
-        args.input,
+    transcribe_kwargs: dict[str, Any] = dict(
         language=args.language or None,
         task="transcribe",
         word_timestamps=True,
         vad_filter=not args.no_vad,
         vad_parameters={"min_silence_duration_ms": 500} if not args.no_vad else None,
         beam_size=5,
-        condition_on_previous_text=True,
+        # Conditioning on previous text is the main cause of repetition-loop
+        # hallucinations in Tamil ("செய்துக்கும் செய்துக்கும் …"). Off = stable.
+        condition_on_previous_text=False,
         temperature=0.0,
     )
+    try:
+        segments_iter, info = model.transcribe(
+            args.input, repetition_penalty=1.15, **transcribe_kwargs
+        )
+    except TypeError:
+        segments_iter, info = model.transcribe(args.input, **transcribe_kwargs)
 
     duration = float(getattr(info, "duration", 0.0) or 0.0)
     language = getattr(info, "language", args.language or "ta")
@@ -86,11 +130,15 @@ def run_faster_whisper(args: argparse.Namespace) -> dict[str, Any]:
     last_progress = 8.0
 
     for index, segment in enumerate(segments_iter):
-        words = serialise_words(getattr(segment, "words", []) or [])
+        raw_words = serialise_words(getattr(segment, "words", []) or [])
+        words = clean_repeated_words(raw_words)
+        text = " ".join(w["text"] for w in words).strip() or str(
+            getattr(segment, "text", "")
+        ).strip()
         segments.append(
             {
                 "id": index,
-                "text": str(getattr(segment, "text", "")).strip(),
+                "text": text,
                 "start": round(float(segment.start), 3),
                 "end": round(float(segment.end), 3),
                 "words": words,

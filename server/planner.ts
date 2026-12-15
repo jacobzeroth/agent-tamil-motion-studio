@@ -1,4 +1,5 @@
 import type {
+  MotionBrief,
   ProjectRecord,
   SceneContent,
   SceneRecord,
@@ -15,10 +16,28 @@ import { complete } from "./llm";
 // ---------------------------------------------------------------------------
 
 function cleanText(text: string): string {
-  return text
+  const normalized = text
     .replace(/\u200b/g, "")
     .replace(/\s+/g, " ")
     .trim();
+  // Collapse Whisper repetition loops ("செய்துக்கும் செய்துக்கும் செய்துக்கும்…")
+  // that would otherwise become on-screen text the speaker never said.
+  const words = normalized.split(" ").filter(Boolean);
+  const output: string[] = [];
+  let lastKey = "";
+  let run = 0;
+  for (const word of words) {
+    const key = word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "").toLowerCase();
+    if (key && key === lastKey) {
+      run += 1;
+    } else {
+      lastKey = key;
+      run = 1;
+    }
+    if (run >= 3) continue;
+    output.push(word);
+  }
+  return output.join(" ");
 }
 
 /** Split narration into sentences, then long sentences at commas. */
@@ -257,18 +276,30 @@ function splitGroupAt(group: TranscriptSegment[], target: number): [TranscriptSe
   return [group.slice(0, bestIndex), group.slice(bestIndex)];
 }
 
-function chunkSegments(input: TranscriptSegment[]): Chunk[] {
+function chunkSegments(input: TranscriptSegment[], pace: "calm" | "balanced" | "fast" = "balanced"): Chunk[] {
   const segments = input
     .filter((segment) => cleanText(segment.text).length > 0 && segment.end > segment.start)
     .sort((a, b) => a.start - b.start)
     .flatMap(splitLongSegment);
   if (!segments.length) return [];
 
-  // Dense storyboard: roughly one shot every ~2 seconds, one idea per shot.
-  const MAX = 2.8;
-  const FIRST_MAX = 2.4;
-  const MIN = 1.3;
-  const PAUSE = 0.45;
+  // Pace-driven chunking parameters
+  let MAX = 2.8;
+  let FIRST_MAX = 2.4;
+  let MIN = 1.3;
+  let PAUSE = 0.45;
+
+  if (pace === "calm") {
+    MAX = 4.5;
+    FIRST_MAX = 3.8;
+    MIN = 2.5;
+    PAUSE = 0.6;
+  } else if (pace === "fast") {
+    MAX = 1.8;
+    FIRST_MAX = 1.5;
+    MIN = 0.9;
+    PAUSE = 0.3;
+  }
 
   const groups: TranscriptSegment[][] = [];
   let current: TranscriptSegment[] = [];
@@ -543,7 +574,8 @@ const CONTRAST_RE = /ஆனால்|ஆனா|however|whereas|instead|versus|\b
 const CAUSE_RE = /ஏனென்றால்|ஏனெனில்|அதனால்|அதனால்தான்|அதனாலே|because|therefore|so that|leads to|resulting in/i;
 const DEFINE_RE = /என்பது|என்றால்|அழைக்கப்பட|means|is called|defined as|definition/i;
 
-function conceptVariant(text: string): ConceptVariant {
+function conceptVariant(text: string, motionBrief?: MotionBrief): ConceptVariant {
+  if (motionBrief?.variant) return motionBrief.variant;
   if (CONTRAST_RE.test(text)) return "split";
   if (DEFINE_RE.test(text)) return "define";
   if (CAUSE_RE.test(text)) return "flow";
@@ -574,9 +606,10 @@ function conceptContent(
   chunk: Chunk,
   index: number,
   total: number,
+  motionBrief?: MotionBrief,
 ): SceneContent {
   const clauses = clausesOf(chunk.text);
-  const variant = conceptVariant(chunk.text);
+  const variant = motionBrief?.variant ?? conceptVariant(chunk.text, motionBrief);
   const sectionIndex = Math.max(0, index - 1) % 5;
   const sections = ["THE IDEA", "HOW IT WORKS", "WHY IT MATTERS", "EXAMPLE", "DETAILS"];
   const variantSection: Record<Exclude<ConceptVariant, "cards">, string> = {
@@ -585,7 +618,8 @@ function conceptContent(
     quote: "REMEMBER THIS",
     define: "DEFINITION",
   };
-  const section = variant === "cards" ? sections[sectionIndex] : variantSection[variant];
+  const section =
+    variant === "cards" ? sections[sectionIndex] : (variantSection as Record<ConceptVariant, string>)[variant];
   const first = stripTrailingPunctuation(clauses[0] ?? "");
   const title =
     first.length > 0 ? shorten(first, 34) : CONCEPT_TITLES[sectionIndex];
@@ -1008,6 +1042,8 @@ export interface PlanOptions {
   lockedScenes?: SceneRecord[];
   onProgress?: (progress: number, message: string) => void;
   useLlm?: boolean;
+  /** Motion brief from the project (optional). */
+  motionBrief?: MotionBrief;
 }
 
 export interface PlanResult {
@@ -1020,6 +1056,7 @@ export async function planStoryboard(
   project: ProjectRecord,
   options: PlanOptions = {},
 ): Promise<PlanResult> {
+  const motionBrief = options.motionBrief ?? project.motionBrief;
   const warnings: string[] = [];
   options.onProgress?.(72, "Building storyboard structure");
 
@@ -1053,7 +1090,8 @@ export async function planStoryboard(
     warnings.push("No transcript found — scene timing was estimated from the script.");
   }
 
-  const chunks = chunkSegments(segments);
+  const pace = motionBrief?.pace ?? "balanced";
+  const chunks = chunkSegments(segments, pace);
   if (!chunks.length) throw new Error("Narration is empty; nothing to plan.");
 
   const transcriptEnd = chunks[chunks.length - 1].end;
@@ -1087,7 +1125,7 @@ export async function planStoryboard(
               ? statContent(chunk, index, total)
               : type === "steps"
                 ? stepsContent(chunk, index, total)
-                : conceptContent(project, chunk, index, total);
+                : conceptContent(project, chunk, index, total, motionBrief);
     const window = windows[index];
     const startSec = window.startMs / 1000;
     const endSec = window.endMs / 1000;
@@ -1116,7 +1154,7 @@ export async function planStoryboard(
                 : "slideUp",
       background: "grid",
       narration: chunk.text,
-      content,
+      content: { ...content, motionBrief },
       cues,
       startMs: window.startMs,
       endMs: window.endMs,

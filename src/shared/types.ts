@@ -25,6 +25,27 @@ export interface ColorScheme {
   muted: string;
 }
 
+/**
+ * Per-project motion direction, filled in when a project is created (and
+ * editable later). The planner reads it to choose pacing, shot types, and
+ * which words get spotlighted — so every video gets its own visual grammar
+ * instead of one template.
+ */
+export interface MotionBrief {
+  /** explainer | tutorial | comparison | story | review | promo | custom text */
+  videoType?: string;
+  /** balanced | kinetic | diagram | minimal | cinematic */
+  style?: string;
+  /** calm (~5s shots) | balanced (~3–4s) | fast (~2s) */
+  pace?: "calm" | "balanced" | "fast";
+  /** cards | split | flow | quote | define — overrides automatic classification */
+  variant?: "cards" | "split" | "flow" | "quote" | "define";
+  /** Comma-separated words that must get keyword spotlight shots. */
+  highlightWords?: string;
+  /** Free-form direction notes for the planner/editor. */
+  notes?: string;
+}
+
 export const DEFAULT_COLOR_SCHEME: ColorScheme = {
   accent: "#10B981",
   accent2: "#34D399",
@@ -234,6 +255,8 @@ export interface ProjectRecord {
   waveform: number[];
   /** Optional per-project color scheme. Falls back to DEFAULT_COLOR_SCHEME. */
   colorScheme?: ColorScheme;
+  /** Motion direction brief for this project (see MotionBrief). */
+  motionBrief?: MotionBrief;
   createdAt: string;
   updatedAt: string;
 }

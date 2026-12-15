@@ -5,6 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import type {
   ColorScheme,
   Language,
+  MotionBrief,
   ProjectRecord,
   RenderJob,
   SceneContent,
@@ -55,6 +56,7 @@ interface ProjectRow {
   transcript: string;
   waveform: string;
   color_scheme: string | null;
+  motion_brief: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -142,6 +144,7 @@ export function initDb(): void {
       transcript TEXT NOT NULL DEFAULT '{}',
       waveform TEXT NOT NULL DEFAULT '[]',
       color_scheme TEXT,
+      motion_brief TEXT,
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
@@ -208,6 +211,9 @@ export function initDb(): void {
   if (!projectColumns.some((c) => c.name === "color_scheme")) {
     db.exec("ALTER TABLE projects ADD COLUMN color_scheme TEXT");
   }
+  if (!projectColumns.some((c) => c.name === "motion_brief")) {
+    db.exec("ALTER TABLE projects ADD COLUMN motion_brief TEXT");
+  }
 
   // A process restart can never leave work running.
   db.prepare(
@@ -231,6 +237,7 @@ function rowToProject(row: ProjectRow): ProjectRecord {
     segments = parsed.segments ?? [];
   }
   const colorScheme = parseJson<ColorScheme | null>(row.color_scheme, null);
+  const motionBrief = parseJson<MotionBrief | null>(row.motion_brief, null);
   return {
     id: row.id,
     slug: row.slug,
@@ -253,6 +260,7 @@ function rowToProject(row: ProjectRow): ProjectRecord {
     transcriptSegments: segments,
     waveform: parseJson<number[]>(row.waveform, []),
     colorScheme: colorScheme ?? undefined,
+    motionBrief: motionBrief ?? undefined,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -416,13 +424,14 @@ export function createProject(input: CreateProjectInput): ProjectRecord {
     transcriptSegments: [],
     waveform: [],
     colorScheme: input.colorScheme,
+    motionBrief: input.motionBrief,
     createdAt: timestamp,
     updatedAt: timestamp,
   };
   db.prepare(
     `INSERT INTO projects (id, slug, title, topic, description, language, aspect, width, height, fps,
-      status, script, voiceover, vo_duration_ms, lead_ms, tail_ms, subtitles, transcript, waveform, color_scheme, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      status, script, voiceover, vo_duration_ms, lead_ms, tail_ms, subtitles, transcript, waveform, color_scheme, motion_brief, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   ).run(
     project.id,
     project.slug,
@@ -444,6 +453,7 @@ export function createProject(input: CreateProjectInput): ProjectRecord {
     JSON.stringify({ words: [], segments: [] }),
     JSON.stringify([]),
     project.colorScheme ? JSON.stringify(project.colorScheme) : null,
+    project.motionBrief ? JSON.stringify(project.motionBrief) : null,
     project.createdAt,
     project.updatedAt,
   );
@@ -457,7 +467,7 @@ export function saveProject(project: ProjectRecord): void {
   db.prepare(
     `UPDATE projects SET title=?, topic=?, description=?, language=?, aspect=?, width=?, height=?, fps=?,
       status=?, script=?, voiceover=?, vo_duration_ms=?, lead_ms=?, tail_ms=?, subtitles=?,
-      transcript=?, waveform=?, color_scheme=?, updated_at=? WHERE id=?`,
+      transcript=?, waveform=?, color_scheme=?, motion_brief=?, updated_at=? WHERE id=?`,
   ).run(
     project.title,
     project.topic,
@@ -480,6 +490,7 @@ export function saveProject(project: ProjectRecord): void {
     }),
     JSON.stringify(project.waveform),
     project.colorScheme ? JSON.stringify(project.colorScheme) : null,
+    project.motionBrief ? JSON.stringify(project.motionBrief) : null,
     updatedAt,
     project.id,
   );
@@ -748,7 +759,7 @@ export function listAllRenders(): (RenderRecord & {
 // ---------------------------------------------------------------------------
 
 const SETTINGS_DEFAULTS: StudioSettings = {
-  whisperModel: process.env.WHISPER_MODEL || "small",
+  whisperModel: process.env.WHISPER_MODEL || "medium",
   renderConcurrency: 2,
   defaultAspect: "16:9",
   llmProvider: "auto",

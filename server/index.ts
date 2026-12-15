@@ -251,6 +251,7 @@ async function runAnalyzeJob(jobId: string, projectId: string, model: string): P
       segments: outcome.segments,
       provider,
       lockedScenes: [],
+      motionBrief: analyzed.motionBrief,
       onProgress: (progress, message) => {
         updateJob(jobId, { status: "running", progress, message });
       },
@@ -364,6 +365,7 @@ app.post("/api/projects", (req, res) => {
     fps,
     script: stringField(body.script, 20000),
     colorScheme: parseColorScheme(body.colorScheme) ?? undefined,
+    motionBrief: body.motionBrief ? JSON.parse(JSON.stringify(body.motionBrief)) : undefined,
   };
   const project = createProject(input);
   res.status(201).json(detailFor(project.id));
@@ -434,6 +436,13 @@ app.patch("/api/projects/:id", (req, res) => {
         if (!("accentLine" in incoming)) delete merged.accentLine;
       }
       patch.colorScheme = parseColorScheme(merged) ?? undefined;
+    }
+  }
+  if (body.motionBrief !== undefined) {
+    if (body.motionBrief === null) {
+      patch.motionBrief = undefined;
+    } else if (body.motionBrief && typeof body.motionBrief === "object") {
+      patch.motionBrief = JSON.parse(JSON.stringify(body.motionBrief));
     }
   }
   patchProject(project.id, patch);
@@ -535,6 +544,7 @@ app.post("/api/projects/:id/storyboard", async (req, res) => {
       provider,
       lockedScenes: scenes,
       useLlm,
+      motionBrief: project.motionBrief,
     });
     saveScenes(project.id, plan.scenes);
     saveProject({ ...project, status: "storyboard" });

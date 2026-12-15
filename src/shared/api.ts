@@ -1,4 +1,4 @@
-import type { Aspect, ColorScheme, Language, ProjectRecord, RenderJob, SceneRecord, SceneType } from "./types";
+import type { Aspect, ColorScheme, Language, MotionBrief, ProjectRecord, RenderJob, SceneRecord, SceneType } from "./types";
 
 export type ProviderId = "auto" | "openai" | "anthropic" | "gemini" | "ollama" | "mock";
 
@@ -57,6 +57,7 @@ export interface CreateProjectInput {
   fps?: number;
   script?: string;
   colorScheme?: ColorScheme;
+  motionBrief?: MotionBrief;
 }
 
 export interface StudioSettings {
